@@ -27,6 +27,12 @@ import futuraLeathersLogo from './assets/logos/futura-leathers.webp';
 import travelDoorLogo from './assets/logos/travel-door.webp';
 import woodfloorsLogo from './assets/logos/woodfloors.webp';
 import kosmosKonnectLogo from './assets/logos/kosmos-konnect.webp';
+import oneWorldNetworkLogo from './assets/logos/one-world-network.webp';
+import tractebelLogo from './assets/logos/tractebel.webp';
+import noveltyShippingLogo from './assets/logos/novelty-shipping.webp';
+import universalRubberBeltLogo from './assets/logos/universal-rubber-belt.webp';
+import wegovyLogo from './assets/logos/wegovy.webp';
+import hmsLogo from './assets/logos/hms.webp';
 import aiaPhoto from './assets/portfolio/aia-airlinepros-assembly.webp';
 import transSkillsPhoto from './assets/portfolio/trans-skills-iftar.webp';
 import swissTeamPhoto from './assets/portfolio/swiss-arabian-team-building.webp';
@@ -352,7 +358,13 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   { id: "13", name: "Futura Leathers", logoUrl: futuraLeathersLogo },
   { id: "14", name: "Travel Door", logoUrl: travelDoorLogo },
   { id: "15", name: "Woodfloors", logoUrl: woodfloorsLogo },
-  { id: "16", name: "Kosmos Konnect", logoUrl: kosmosKonnectLogo }
+  { id: "16", name: "Kosmos Konnect", logoUrl: kosmosKonnectLogo },
+  { id: "17", name: "One World Network", logoUrl: oneWorldNetworkLogo },
+  { id: "18", name: "Tractebel", logoUrl: tractebelLogo },
+  { id: "19", name: "Novelty Shipping", logoUrl: noveltyShippingLogo },
+  { id: "20", name: "Universal Rubber Belt", logoUrl: universalRubberBeltLogo },
+  { id: "21", name: "Wegovy", logoUrl: wegovyLogo },
+  { id: "22", name: "HMS", logoUrl: hmsLogo }
 ];
 
 export const TESTIMONIALS_DATA: Testimonial[] = [
