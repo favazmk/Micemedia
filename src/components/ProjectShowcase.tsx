@@ -68,7 +68,10 @@ export default function ProjectShowcase({ variant, selectedPortfolioId, setSelec
   const cards = useMemo(() => {
     const norm = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const albumFor = (item: PortfolioItem) => {
-      const key = norm(item.title.split(':')[0]).trim();
+      // Albums whose folder name doesn't start with the project name
+      const ALIAS: Record<string, string> = { 'swiss arabian perfumes': 'swiss arabia' };
+      const base = norm(item.title.split(':')[0]).trim();
+      const key = ALIAS[base] ?? base;
       return config.albums.findIndex((a) => norm(a.title).startsWith(key));
     };
     const counts = (images: readonly string[]) => {
