@@ -68,7 +68,10 @@ export default function ProjectShowcase({ variant, selectedPortfolioId, setSelec
   const cards = useMemo(() => {
     const norm = (t: string) => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
     const albumFor = (item: PortfolioItem) => {
-      const key = norm(item.title.split(':')[0]).trim();
+      // Albums whose folder name doesn't start with the project name
+      const ALIAS: Record<string, string> = { 'swiss arabian perfumes': 'swiss arabia' };
+      const base = norm(item.title.split(':')[0]).trim();
+      const key = ALIAS[base] ?? base;
       return config.albums.findIndex((a) => norm(a.title).startsWith(key));
     };
     const counts = (images: readonly string[]) => {
@@ -106,7 +109,16 @@ export default function ProjectShowcase({ variant, selectedPortfolioId, setSelec
       const i = LEAD.findIndex((k) => norm(c.title).startsWith(k));
       return i >= 0 ? i : c.category === 'Conference' ? LEAD.length : LEAD.length + 1;
     };
-    return [...albumCards, ...itemCards].sort((a, b) => rank(a) - rank(b));
+    // Client-requested display names (30 Nov 2026)
+    const RENAME: [string, string][] = [
+      ['novelty', 'Novelty – Corporate Anniversary'],
+      ['universal rubber belt', 'Universal Rubber Belt – Corporate Inauguration'],
+      ['trans skills', 'Trans Skill – Iftar'],
+    ];
+    const named = (title: string) => RENAME.find(([k]) => norm(title).startsWith(k))?.[1] ?? title;
+    return [...albumCards, ...itemCards]
+      .map((c) => ({ ...c, title: named(c.title) }))
+      .sort((a, b) => rank(a) - rank(b));
   }, [config, items]);
   // Photo lightbox: which album and which image within it
   const [photo, setPhoto] = useState<{ album: number; index: number } | null>(null);
@@ -231,45 +243,6 @@ export default function ProjectShowcase({ variant, selectedPortfolioId, setSelec
           ))}
         </div>
       </section>
-
-      {/* SECTION 3: PHOTO ALBUMS (auto-loaded from src/assets/gallery/<variant>) */}
-      {config.albums.map((album, albumIndex) => (
-        <section key={album.title} className="px-6 max-w-7xl mx-auto w-full mb-16" id={`${variant}-album-${albumIndex}`}>
-          <div className="flex items-end justify-between gap-4 mb-6">
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-white tracking-tight">{album.title}</h2>
-            <span className="font-mono text-[10px] tracking-widest uppercase text-neutral-500">
-              {[
-                [album.images.filter((s) => !isVideo(s)).length, 'photo'],
-                [album.images.filter(isVideo).length, 'video'],
-              ].filter(([n]) => n).map(([n, w]) => `${n} ${w}${n === 1 ? '' : 's'}`).join(' · ')}
-            </span>
-          </div>
-          <div className="columns-2 md:columns-3 lg:columns-4 gap-3 sm:gap-4">
-            {album.images.map((src, index) => (
-              <button
-                key={src}
-                onClick={() => setPhoto({ album: albumIndex, index })}
-                aria-label={isVideo(src) ? `Play ${album.title} video` : undefined}
-                className="relative mb-3 sm:mb-4 block w-full overflow-hidden rounded-2xl border border-white/10 hover:border-red-500/50 cursor-zoom-in group break-inside-avoid"
-              >
-                <img
-                  src={isVideo(src) ? posterFor(src) : src}
-                  alt={`${album.title} ${isVideo(src) ? 'video' : 'photo'} ${index + 1}`}
-                  loading="lazy"
-                  className="w-full h-auto block transition-transform duration-700 group-hover:scale-105"
-                />
-                {isVideo(src) && (
-                  <span className="absolute inset-0 flex items-center justify-center bg-black/20">
-                    <span className="w-12 h-12 rounded-full bg-red-600/90 flex items-center justify-center shadow-lg transition-transform group-hover:scale-110">
-                      <Play className="w-5 h-5 text-white fill-white ml-0.5" />
-                    </span>
-                  </span>
-                )}
-              </button>
-            ))}
-          </div>
-        </section>
-      ))}
 
       {/* PHOTO LIGHTBOX */}
       <AnimatePresence>
