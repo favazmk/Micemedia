@@ -337,6 +337,9 @@ export default function Home({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Showreel opens and closes on the Mice Media logo; hide the overlay copy while it's on screen
+  const [showreelText, setShowreelText] = useState(false);
+
   return (
     <div ref={containerRef} className="flex flex-col w-full relative" id="homepage-root">
       
@@ -400,7 +403,7 @@ export default function Home({
             </motion.div>
 
             {/* Scroll cue */}
-            <div className="absolute bottom-24 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 text-neutral-300">
+            <div className="mt-10 sm:mt-14 flex flex-col items-center gap-2 text-neutral-300 pointer-events-none">
               <span className="font-mono text-[10px] tracking-[0.3em] uppercase">Scroll to build it</span>
               <motion.span
                 animate={{ y: [0, 8, 0] }}
@@ -682,7 +685,7 @@ export default function Home({
           </h2>
           
           <p className="text-neutral-300 font-sans text-sm sm:text-base md:text-lg leading-relaxed mt-2 max-w-2xl font-medium [text-shadow:0_2px_8px_rgba(0,0,0,1)]">
-            We operate out of Dubai with a single uncompromising standard: to raise the bar for the events industry across the UAE and GCC. No exceptions.
+            We operate in Dubai with a single uncompromising standard: to raise the bar for the events industry across the UAE and GCC. No exceptions.
           </p>
           
           {/* 3 Sleek Mini-Stats instead of bulky cards */}
@@ -783,7 +786,7 @@ export default function Home({
                       <div className="relative z-10 flex flex-col justify-between h-full">
                         <div>
                           <span className="font-mono text-xs tracking-widest text-neutral-400 block mb-10 uppercase drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
-                            SERVICE #{srv.number}
+                            {srv.number}
                           </span>
                           <h3 className={`font-display text-xl sm:text-2xl font-extrabold text-white mb-5 leading-snug drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] transition-colors ${
                             activeTouchServiceId === srv.id ? 'text-red-500' : 'group-hover:text-red-500'
@@ -828,6 +831,7 @@ export default function Home({
           aria-label="See our exhibitions"
         >
           <video
+            onTimeUpdate={(e) => { const v = e.currentTarget; setShowreelText(v.currentTime > 3.6 && v.currentTime < v.duration - 5.4); }}
             autoPlay
             muted
             loop
@@ -841,7 +845,7 @@ export default function Home({
           <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/20" />
 
           <div className="absolute inset-x-0 bottom-0 p-6 sm:p-12 md:p-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div className="max-w-2xl">
+            <div className={`max-w-2xl transition-opacity duration-700 ${showreelText ? 'opacity-100' : 'opacity-0'}`}>
               <span className="font-mono text-[10px] sm:text-xs tracking-[0.3em] uppercase font-bold text-red-500">
                 Exhibitions & Experiences
               </span>
@@ -977,7 +981,6 @@ export default function Home({
         </div>
 
         <div className="max-w-4xl mx-auto px-6 text-center relative z-10 flex flex-col items-center drop-shadow-[0_4px_8px_rgba(0,0,0,0.8)]">
-          <motion.div {...reveal(0, 24)}><Sparkles className="w-8 h-8 text-red-600 mb-6 animate-pulse" /></motion.div>
           <motion.h2 {...reveal(0.1)} className="font-display text-3xl sm:text-4xl md:text-5xl font-black uppercase text-white tracking-tight leading-tight [text-shadow:0_4px_16px_rgba(0,0,0,1)]">
             Ready to Design <br className="sm:hidden" />
             Your Event <span className="accent-word text-red-500 text-[1.15em]">Legacy?</span>
